@@ -1,0 +1,13 @@
+interface:
+  display_name: 画师手绘延时
+  short_description: 根据参考图模拟画师从起稿到成稿的过程，保留擦改、试色和细节取舍
+  default_prompt: 用 $draw-timelapse 把这张参考图画成手绘延时视频，允许改稿和简化复杂花纹。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
