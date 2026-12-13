@@ -24,6 +24,12 @@
 
 **成品取决于模型和工具能力。** Skill 提供流程和验收方法，不自带固定渲染器，也不保证同一提示词有同样结果。读图、拆形、改笔和编写可重放工程都由模型完成；换模型、推理强度或工具后，还原度、细节和笔触可能不同。
 
+### 4K / 8K export · 高分辨率输出
+
+Add “4K” or “8K” to request a native-size still and replay, plus a lightweight mobile copy. This changes export size, not the way the model draws. Non-16:9 art keeps its aspect ratio and uses a 3840 px or 7680 px long edge. The default export is unchanged.
+
+在委托末尾加「4K」或「8K」，就会按目标尺寸直接绘制或重放，交付成稿、回放和手机轻量版，不会把低清成品放大冒充。非 16:9 原图保留比例，以 3840 或 7680 像素为长边。也可以说「成稿 8K，视频 4K」。不指定就按原默认画质。
+
 ## Quick start · 快速开始
 
 1. Download or clone this repository. Add the folder as a skill in a client that supports [Agent Skills](https://developers.openai.com/codex/skills), can view image attachments, and can run code. Keep [`SKILL.md`](SKILL.md), `scripts/`, `agents/`, `assets/`, and `references/` together. / 下载或克隆本仓库，将整个文件夹添加为技能。客户端须能读图并运行代码。
