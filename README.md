@@ -4,13 +4,13 @@
 
 **给它一张图，看它从空白画布画起。**
 
-`draw-timelapse` is an Agent Skill for building a replayable drawing. Give a coding-capable agent a reference image or a written brief. It sketches, revises, inks, and paints on a new canvas, then delivers a timelapse, a still, and a replayable project.
+`draw-timelapse` is an Agent Skill for coding-capable agents. Give it a reference or describe an original scene. The model designs the strokes and canvas operations; a renderer plays them back. You get a timelapse, a final still, and a replayable project.
 
-`draw-timelapse` 是一个给能写代码、能运行工具的代理用的绘画技能。发一张参考图或一段文字，它会在新画布上起稿、擦改、清线、上色，最后交付延时视频、成稿和可重放工程。
+`draw-timelapse` 是给能写代码、运行工具的代理用的绘画技能。可以发图重画，也可以用文字原创。模型设计笔触和画布操作，渲染器按记录执行，最后交付延时视频、成稿和可重放工程。
 
-A finished image doesn't reveal the original artist's stroke order. This replay shows one **new redraw**, not the original drawing session or a guarantee of an exact match. The skill guides an agent; it's not a standalone renderer or a Clip Studio Paint plugin.
+**A replay documents this redraw.** A finished image alone cannot reveal the original artist’s exact stroke order. This skill is not a standalone renderer or a Clip Studio Paint plugin.
 
-成图不能告诉我们原画师当时怎样落笔。回放记录的是**这一次重画**，不是原画师的真实笔顺，也不保证逐像素复刻。它不是独立渲染器，也不是 Clip Studio Paint 插件。
+**回放记录的是这次重画。** 只凭成图无法得知原画师的确切笔顺。它不是独立渲染器，也不是 Clip Studio Paint 插件。
 
 ## Real replays · 实际绘画回放
 
@@ -27,29 +27,31 @@ A finished image doesn't reveal the original artist's stroke order. This replay 
 ## Quick start · 快速开始
 
 1. Download or clone this repository. Add the folder as a skill in a client that supports [Agent Skills](https://developers.openai.com/codex/skills), can view image attachments, and can run code. Keep [`SKILL.md`](SKILL.md), `scripts/`, `agents/`, `assets/`, and `references/` together. / 下载或克隆本仓库，将整个文件夹添加为技能。客户端须能读图并运行代码。
-2. Select the skill (in Codex, `$draw-timelapse`). Attach a reference you're allowed to use. / 选中技能（Codex 中可用 `$draw-timelapse`），附上你有权使用的参考图。
+2. Select the skill (in Codex, `$draw-timelapse`). Attach a reference you can use, or describe your scene. / 选中技能（Codex 中可用 `$draw-timelapse`），附上有权使用的参考图，或直接描述想画的场景。
 3. Try this prompt / 试试这句：
 
-> **EN:** Use draw-timelapse to redraw this from a blank canvas. Keep the expression and lighting, simplify the background, and show real corrections. Deliver the timelapse, final still, and replayable project.
+> **EN:** Redraw this from a blank canvas and show me how the painting develops.
 >
-> **中文：** 用 draw-timelapse 从空白画布重画这张图。保留神态和光线，简化背景，让我看到真正的擦改。交付延时视频、成稿和可重放工程。
+> **中文：** 从空白画布重画这张图，给我看看绘画过程。
 
-Try [a portrait, an original character, a landscape, or a photo / 人像、原创角色、风景和照片示例](examples/prompts.md).
+Try [more prompts / 更多示例](examples/prompts.md).
 
-### 1:1 faithful redraw · 1:1 忠实重画
+### What guides the replay? · 按什么顺序画？
 
-Opt in when you want to preserve the reference's crop, pose, expression, lighting, and visible detail instead of simplifying them. The replay still starts from a blank canvas. “1:1” describes the fidelity goal, not a guarantee of identical pixels or the original artist's stroke order. / 明确开启后保留原图构图、姿态、神态、光影与可见细节，不默认简化。仍从空白画布起笔，不保证逐像素相同，也不复原原作者真实笔顺。
+The goal is to match the framing, expression, light and visible details by default. Ask for a local change and the rest stays the target. “1:1 redraw” emphasizes fidelity; it does not request a square crop or promise identical pixels.
 
-> **EN:** Use draw-timelapse in 1:1 faithful redraw mode. Keep the original framing, expression, gestures, lighting, and visible background details. Show the redraw from a blank canvas.
->
-> **中文：** 用 draw-timelapse 的 1:1 忠实重画模式，保留原图的构图、神态、手势、光影和背景细节，从空白画布开始录制重画过程。
+默认就追求原构图、神态、光色和可见细节。只要求改一处，其余仍照原图画。“1:1 还原”只是强调忠实，不会把画布裁成正方形，也不保证逐像素相同。
 
-See [the faithful redraw workflow / 高保真流程](references/faithful-redraw.md).
+- **This work / 本作记录：** Footage, logs and ordered drafts establish only what they show. / 有录屏、操作日志或有序阶段稿，就按能核实的先后关系画。两张阶段稿之间的笔顺仍然未知。
+- **Recurring practice / 同作者习惯：** For gaps, look for repeated decisions in the artist’s comparable works. / 缺失的部分才参考同一画师在相近作品中反复出现的做法。
+- **Inference / 合理推演：** Otherwise use visible clues and label the interpretation. There is no fixed schedule for eyes, skin or background. / 其余根据画面线索推演并说明。眼睛、皮肤和背景都没有固定出场时间。
+
+See the [visual and process checks / 画面与过程对照](references/faithful-redraw.md).
 
 ### How to review a redraw · 怎么检查重画
 
-- **Sketch / 草稿：** Name what has to survive the redraw (pose, gaze, lighting, perspective). Fix it in the sketch before polishing. / 起稿先挑出必须保留的特征，在清线前修准。
-- **Playback / 回放：** Check sketch, correction, and coloring frames. Every visible change should come from a canvas operation, not pasted reference pixels or a mask uncovering a finished image. / 抽看起稿、擦改、上色。画面变化要来自真实操作，不贴参考图、不用遮罩揭成图。
+- **Appearance / 画面：** Compare the framing, gaze, contact points, light and edges at full size and in close-up. / 对比全图与局部，检查取景、视线、接触点、光影和边缘。
+- **Playback / 回放：** Inspect changes before, during and after a key decision. Look for actual canvas operations, not pasted references, hidden reveals or staged edits. / 对照关键落笔前、中、后的画面。变化应来自实际操作，不能贴原图、揭幕成图或故意画错再擦。
 - **Delivery / 交付：** Play the video, open the still, and follow the project's replay instructions. Check that the terminal canvas frame matches the exported still. / 播放视频、查看成稿、照工程说明重放，并核对回放最后的画布和成稿。
 
 ## Optional diagnostics · 审稿工具

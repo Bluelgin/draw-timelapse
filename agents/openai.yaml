@@ -1,13 +1,13 @@
 interface:
-  display_name: 重画一切 / Redraw Anything
-  short_description: 从空白画布重画参考图，交付延时视频、成稿和可重放工程
-  default_prompt: 用 $draw-timelapse 把这张参考图画成手绘延时视频，允许改稿和简化复杂花纹。
-  icon_small: assets/icon.svg
-  icon_large: assets/icon.svg
+  display_name: "重画一切 / Redraw Anything"
+  short_description: "从空白画布重画参考图或依文字原创，交付延时视频、成稿和可重放工程"
+  default_prompt: "用 $draw-timelapse 从空白画布重画这张图，尽量还原画面和有依据的绘制顺序，说明哪些步骤是推演的。"
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
 policy:
   products:
-  - chatgpt
-  - codex
-  - api
-  - atlas
+  - "chatgpt"
+  - "codex"
+  - "api"
+  - "atlas"
   allow_implicit_invocation: true

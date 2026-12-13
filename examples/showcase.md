@@ -1,8 +1,8 @@
 # Drawing replays · 绘画过程演示
 
-These previews use frames from real draw-timelapse outputs by Astra Persistent. We sampled and retimed the existing replays for GitHub; the stages were not recreated for the previews. These three pieces predate the optional 1:1 faithful mode and are not evidence of a pixel-exact reconstruction. No source reference artwork is included.
+These previews use frames from real draw-timelapse outputs by Astra Persistent. We sampled and retimed the existing replays for GitHub; the stages were not recreated for the previews. These three earlier examples show the model’s own drawing sessions, not a test of the current instructions or proof of the original artists’ stroke order. No source reference artwork is included.
 
-下方预览是 Astra Persistent 实际生成的绘画回放，从原视频抽帧并重新压缩节奏，未重做过程。这三幅画比可选的 1:1 忠实重画模式更早，不是逐像素还原示范。不附原始参考图。
+下方预览是 Astra Persistent 实际生成的绘画回放，从原视频抽帧并重新压缩节奏，未重做过程。这三幅早期作品展示的是模型自己的绘制过程，不是当前提示词的验收结果，也不能证明原画师的笔顺。不附原始参考图。
 
 ## Summer Train · 夏行
 
