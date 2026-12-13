@@ -1,30 +1,60 @@
-# draw-timelapse · 画师手绘延时
+# Redraw Anything · 重画一切
 
-Start at a blank canvas and build a drawing through replayable operations: sketch, redraw, ink, paint, and refine. The skill tells a coding-capable agent how to build and inspect the replay. It is not a one-command video renderer; each drawing needs its own paths, layers, and timeline.
+**Give it an image. Watch it draw from a blank canvas.**
 
-从空白画布起稿，把修形、清线、试色、上色和擦改做成可以重放的过程。可以提供参考图，也可以只给文字设定。默认交付延时视频、最终成稿和可重放工程。
+**给它一张图，看它从空白画布画起。**
+
+`draw-timelapse` is an Agent Skill for building a replayable drawing. Give a coding-capable agent a reference image or a written brief. It sketches, revises, inks, and paints on a new canvas, then delivers a timelapse, a still, and a replayable project.
+
+`draw-timelapse` 是一个给能写代码、能运行工具的代理用的绘画技能。发一张参考图或一段文字，它会在新画布上起稿、擦改、清线、上色，最后交付延时视频、成稿和可重放工程。
+
+A finished image doesn't reveal the original artist's stroke order. This replay shows one **new redraw**, not the original drawing session or a guarantee of an exact match. The skill guides an agent; it's not a standalone renderer or a Clip Studio Paint plugin.
+
+成图不能告诉我们原画师当时怎样落笔。回放记录的是**这一次重画**，不是原画师的真实笔顺，也不保证逐像素复刻。它不是独立渲染器，也不是 Clip Studio Paint 插件。
+
+## Real replays · 实际绘画回放
+
+[**Summer Train · 夏行**](examples/showcase.md)
+
+![Summer Train: actual canvas states from blank to final color](examples/media/summer-train.webp)
+
+[See the three replays and their drawing stages / 查看三段回放和各自的绘制阶段](examples/showcase.md)。
+
+**Results depend on the model and its tools.** The skill provides a workflow and checks, not a fixed renderer or a quality guarantee. The model has to read the image, plan and revise strokes, and build a replayable project. Even with the same prompt, different models, reasoning settings, and tools can produce different likeness, detail, and stroke quality.
+
+**成品取决于模型和工具能力。** Skill 提供流程和验收方法，不自带固定渲染器，也不保证同一提示词有同样结果。读图、拆形、改笔和编写可重放工程都由模型完成；换模型、推理强度或工具后，还原度、细节和笔触可能不同。
 
 ## Quick start · 快速开始
 
-1. Download or clone the repository. Keep [`SKILL.md`](SKILL.md), `scripts/`, `agents/` and `assets/` together. Add the whole folder to a client that supports Agent Skills and can execute code (see the [Codex Skills guide](https://developers.openai.com/codex/skills)).
-2. Select the skill in that client. In Codex you can invoke it as `$draw-timelapse`. Attach a reference you can use, or describe a subject.
-3. Try this prompt:
+1. Download or clone this repository. Add the folder as a skill in a client that supports [Agent Skills](https://developers.openai.com/codex/skills), can view image attachments, and can run code. Keep [`SKILL.md`](SKILL.md), `scripts/`, `agents/`, `assets/`, and `references/` together. / 下载或克隆本仓库，将整个文件夹添加为技能。客户端须能读图并运行代码。
+2. Select the skill (in Codex, `$draw-timelapse`). Attach a reference you're allowed to use. / 选中技能（Codex 中可用 `$draw-timelapse`），附上你有权使用的参考图。
+3. Try this prompt / 试试这句：
 
-> **EN:** Use draw-timelapse to draw this reference from a blank canvas. Keep the character’s expression, simplify background detail, and show real corrections. Deliver the timelapse, the final still, and the replayable project. Do not paste or progressively reveal a finished image.
+> **EN:** Use draw-timelapse to redraw this from a blank canvas. Keep the expression and lighting, simplify the background, and show real corrections. Deliver the timelapse, final still, and replayable project.
 >
-> **中文：** 用 draw-timelapse 把这张参考图从空白画布画出来。保留人物神态，简化背景细节，保留真实擦改。交付延时视频、成稿和可重放工程；不要贴成图，也不要用遮罩逐步揭图。
+> **中文：** 用 draw-timelapse 从空白画布重画这张图。保留神态和光线，简化背景，让我看到真正的擦改。交付延时视频、成稿和可重放工程。
 
-More: [reference portrait, original character, and landscape prompts / 参考图、原创角色与风景提示词](examples/prompts.md).
+Try [a portrait, an original character, a landscape, or a photo / 人像、原创角色、风景和照片示例](examples/prompts.md).
 
-### What gets replayed? · 回放的是什么？
+### 1:1 faithful redraw · 1:1 忠实重画
 
-Each visible change should come from an operation on the preceding canvas state, such as a stroke, fill, erasure, or layer edit. The final still is exported from that same canvas. References guide composition and color; they do not become pixels revealed in the video. This is a simulated drawing workflow, not a reconstruction of the original artist’s exact stroke order.
+Opt in when you want to preserve the reference's crop, pose, expression, lighting, and visible detail instead of simplifying them. The replay still starts from a blank canvas. “1:1” describes the fidelity goal, not a guarantee of identical pixels or the original artist's stroke order. / 明确开启后保留原图构图、姿态、神态、光影与可见细节，不默认简化。仍从空白画布起笔，不保证逐像素相同，也不复原原作者真实笔顺。
 
-脸部在二次草稿就检查眼睑、视线和嘴角；刘海在铺底色时检查发根到发梢。发丝、饰品和高光留到后段，以免过早堆细节。具体工具和渲染方式由执行者选择，效果也随模型和素材而变。
+> **EN:** Use draw-timelapse in 1:1 faithful redraw mode. Keep the original framing, expression, gestures, lighting, and visible background details. Show the redraw from a blank canvas.
+>
+> **中文：** 用 draw-timelapse 的 1:1 忠实重画模式，保留原图的构图、神态、手势、光影和背景细节，从空白画布开始录制重画过程。
+
+See [the faithful redraw workflow / 高保真流程](references/faithful-redraw.md).
+
+### How to review a redraw · 怎么检查重画
+
+- **Sketch / 草稿：** Name what has to survive the redraw (pose, gaze, lighting, perspective). Fix it in the sketch before polishing. / 起稿先挑出必须保留的特征，在清线前修准。
+- **Playback / 回放：** Check sketch, correction, and coloring frames. Every visible change should come from a canvas operation, not pasted reference pixels or a mask uncovering a finished image. / 抽看起稿、擦改、上色。画面变化要来自真实操作，不贴参考图、不用遮罩揭成图。
+- **Delivery / 交付：** Play the video, open the still, and follow the project's replay instructions. Check that the terminal canvas frame matches the exported still. / 播放视频、查看成稿、照工程说明重放，并核对回放最后的画布和成稿。
 
 ## Optional diagnostics · 审稿工具
 
-Requires Python 3.10+ and Pillow. From the repository root:
+Requires Python 3.10+ and Pillow for the bundled checks. The replay project's own dependencies depend on the renderer chosen by your agent. / 内置检查需要 Python 3.10+ 和 Pillow；具体绘制工程的依赖由渲染方案决定。
 
 ```sh
 python -m pip install -r requirements.txt
@@ -32,15 +62,20 @@ python -m unittest discover -s tests -v
 python examples/mask_demo.py demo-output
 ```
 
-The demo uses synthetic masks; no reference image or rendering model is required. It writes one clean pair and one with both a hole and a spill, along with separate diagnostic PNGs. Use a new output directory each time.
+The demo uses synthetic masks and needs no reference image or rendering model. It writes one clean pair and one with a hole and a spill. Use a new output directory. / 遮罩示例无需参考图或模型；每次运行请用新目录。
 
 ```sh
 python scripts/face_check.py reference.png draft.png sheet.png --face 100 120 240 260
 python scripts/coverage_check.py expected.png visible.png --out missing.png --spill-out spill.png
+python scripts/final_frame_check.py terminal-canvas.png final-still.png --out differences.png
 ```
 
-- **Face comparison / 面部对照：** Crops are `left top width height` in oriented input pixels. Add four more values for a separately located crop in the draft. The tool makes a side-by-side sheet and grayscale views; it does not score likeness.
-- **Paint coverage / 上色检查：** Use independently drawn expected-visible and actual-visible masks, one material at a time. White or alpha marks coverage. Use `--check-spill` for overflow counts without a PNG. `--spill-out` enables the same check; the original missing-only mode still works.
-- **Tolerance / 边缘容差：** The default one-pixel margin ignores interior gaps and exterior paint within the contour band. Use `--margin 0` for thin shapes, and `--minimum` for intentional translucency. White marks flagged pixels on each diagnostic PNG. Exit codes: **0** clean for enabled checks, **1** findings, **2** input or output error. This does not judge color or artistic quality.
+- **Face comparison / 面部对照：** Crops are `left top width height` in oriented input pixels. Add four more values if the second crop is elsewhere. This makes side-by-side color and grayscale comparisons; it doesn't score likeness. / 按左、上、宽、高指定裁剪区域；可追加第二组坐标。生成彩色与灰度对照，不给相似度打分。
+- **Paint coverage / 上色检查：** Test an independently drawn expected-visible mask against the actual mask, one material at a time. White or alpha marks coverage. Use `--check-spill` for overflow counts, or `--spill-out` for a PNG. The default one-pixel margin tolerates differences near the contour; use `--margin 0` for thin shapes and `--minimum` for intentional translucency. / 逐材质对照独立预期蒙版与实际覆盖；溢色检查可选择只计数或导出 PNG。
+- **Final frame / 末帧检查：** Compare same-size lossless canvas PNGs **before** encoding or adding any overlays. The output marks changed pixels and reports their bounds. This catches wrong crops, missing details, or replaced stills that differ from the last canvas frame; it can't prove stroke authenticity. / 用同尺寸无损 PNG 比较编码和加字幕前的最后画布与成稿；只能核对两者一致性，不能证明笔顺真实性。
 
-This repository contains the skill, prompts, and synthetic examples. It does not include private artwork, videos, or chat logs.
+For the coverage and final-frame checks: **0** no findings, **1** differences found, **2** invalid input or output. Diagnostic PNGs mark findings in white. / 覆盖和末帧检查退出码：**0** 无异常，**1** 发现差异，**2** 输入或输出错误。诊断图以白色标记异常。
+
+This repository includes the skill, prompts, synthetic checks, and selected replay previews. It does not include the source reference images or private chat logs. / 仓库包含技能、提示词、合成测试和精选回放预览，不包含原始参考图或私人聊天记录。
+
+[MIT License](LICENSE)

@@ -19,3 +19,9 @@ These are reusable examples, not transcripts of earlier runs. Select `draw-timel
 > Paint a coastal town seen through a rain-streaked train window. Establish depth and the large light and dark shapes first. Keep the foreground loose and reserve small highlights for the harbor lights. Make a short replay using the actual drawing operations.
 >
 > 画一张透过雨天火车车窗看到的海港小镇。先定远近和大明暗，前景保持松，细小高光集中给港口的灯。用实际绘画操作做一段短回放。
+
+## Photo reference · 照片参考
+
+> Redraw the attached photo as a painted illustration. Keep the camera angle and the direction of the light; simplify clutter and group the shadows. In the first sketch, show where the perspective lines meet. Keep an actual correction in the replay. Export the timelapse, still, and replayable project.
+>
+> 把附图重画成一张插画。保留取景角度和光向，简化杂物、归纳暗部。草稿画出透视线的交会处，回放保留一次实际发生的修改。交付延时视频、成稿和可重放工程。
