@@ -12,9 +12,21 @@ A finished image doesn't reveal the original artist's stroke order. This replay 
 
 成图不能告诉我们原画师当时怎样落笔。回放记录的是**这一次重画**，不是原画师的真实笔顺，也不保证逐像素复刻。它不是独立渲染器，也不是 Clip Studio Paint 插件。
 
+## Real replays · 实际绘画回放
+
+[**Summer Train · 夏行**](examples/showcase.md)
+
+![Summer Train: actual canvas states from blank to final color](examples/media/summer-train.webp)
+
+[See the three replays and their drawing stages / 查看三段回放和各自的绘制阶段](examples/showcase.md)。
+
+**Results depend on the model and its tools.** The skill provides a workflow and checks, not a fixed renderer or a quality guarantee. The model has to read the image, plan and revise strokes, and build a replayable project. Even with the same prompt, different models, reasoning settings, and tools can produce different likeness, detail, and stroke quality.
+
+**成品取决于模型和工具能力。** Skill 提供流程和验收方法，不自带固定渲染器，也不保证同一提示词有同样结果。读图、拆形、改笔和编写可重放工程都由模型完成；换模型、推理强度或工具后，还原度、细节和笔触可能不同。
+
 ## Quick start · 快速开始
 
-1. Download or clone this repository. Add the folder as a skill in a client that supports [Agent Skills](https://developers.openai.com/codex/skills), can view image attachments, and can run code. Keep [`SKILL.md`](SKILL.md), `scripts/`, `agents/`, and `assets/` together. / 下载或克隆本仓库，将整个文件夹添加为技能。客户端须能读图并运行代码。
+1. Download or clone this repository. Add the folder as a skill in a client that supports [Agent Skills](https://developers.openai.com/codex/skills), can view image attachments, and can run code. Keep [`SKILL.md`](SKILL.md), `scripts/`, `agents/`, `assets/`, and `references/` together. / 下载或克隆本仓库，将整个文件夹添加为技能。客户端须能读图并运行代码。
 2. Select the skill (in Codex, `$draw-timelapse`). Attach a reference you're allowed to use. / 选中技能（Codex 中可用 `$draw-timelapse`），附上你有权使用的参考图。
 3. Try this prompt / 试试这句：
 
@@ -23,6 +35,16 @@ A finished image doesn't reveal the original artist's stroke order. This replay 
 > **中文：** 用 draw-timelapse 从空白画布重画这张图。保留神态和光线，简化背景，让我看到真正的擦改。交付延时视频、成稿和可重放工程。
 
 Try [a portrait, an original character, a landscape, or a photo / 人像、原创角色、风景和照片示例](examples/prompts.md).
+
+### 1:1 faithful redraw · 1:1 忠实重画
+
+Opt in when you want to preserve the reference's crop, pose, expression, lighting, and visible detail instead of simplifying them. The replay still starts from a blank canvas. “1:1” describes the fidelity goal, not a guarantee of identical pixels or the original artist's stroke order. / 明确开启后保留原图构图、姿态、神态、光影与可见细节，不默认简化。仍从空白画布起笔，不保证逐像素相同，也不复原原作者真实笔顺。
+
+> **EN:** Use draw-timelapse in 1:1 faithful redraw mode. Keep the original framing, expression, gestures, lighting, and visible background details. Show the redraw from a blank canvas.
+>
+> **中文：** 用 draw-timelapse 的 1:1 忠实重画模式，保留原图的构图、神态、手势、光影和背景细节，从空白画布开始录制重画过程。
+
+See [the faithful redraw workflow / 高保真流程](references/faithful-redraw.md).
 
 ### How to review a redraw · 怎么检查重画
 
@@ -54,6 +76,6 @@ python scripts/final_frame_check.py terminal-canvas.png final-still.png --out di
 
 For the coverage and final-frame checks: **0** no findings, **1** differences found, **2** invalid input or output. Diagnostic PNGs mark findings in white. / 覆盖和末帧检查退出码：**0** 无异常，**1** 发现差异，**2** 输入或输出错误。诊断图以白色标记异常。
 
-This repository contains the skill, prompts, and synthetic examples. It does not include private artwork, videos, or chat logs. / 仓库内不包含私人画稿、视频或聊天记录。
+This repository includes the skill, prompts, synthetic checks, and selected replay previews. It does not include the source reference images or private chat logs. / 仓库包含技能、提示词、合成测试和精选回放预览，不包含原始参考图或私人聊天记录。
 
 [MIT License](LICENSE)
