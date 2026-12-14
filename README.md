@@ -74,11 +74,13 @@ The demo uses synthetic masks and needs no reference image or rendering model. I
 
 ```sh
 python scripts/face_check.py reference.png draft.png sheet.png --face 100 120 240 260
+python scripts/material_check.py reference.png draft.png review-01 --region 100 120 96 72
 python scripts/coverage_check.py expected.png visible.png --out missing.png --spill-out spill.png
 python scripts/final_frame_check.py terminal-canvas.png final-still.png --out differences.png
 ```
 
 - **Face comparison / 面部对照：** Crops are `left top width height` in oriented input pixels. Add four more values if the second crop is elsewhere. This makes side-by-side color and grayscale comparisons; it doesn't score likeness. / 按左、上、宽、高指定裁剪区域；可追加第二组坐标。生成彩色与灰度对照，不给相似度打分。
+- **Material review / 材质审稿** Compare matching crops at 1×, 2×, 4× and native output scale before encoding. Rework missing structure in the recorded operations and inspect the same region again. / 用参考图坐标指定区域，输出到新目录。编码前逐区查看，对明显偏差修改源笔触并同框复查。工具只排版，不自动评分。
 - **Paint coverage / 上色检查：** Test an independently drawn expected-visible mask against the actual mask, one material at a time. White or alpha marks coverage. Use `--check-spill` for overflow counts, or `--spill-out` for a PNG. The default one-pixel margin tolerates differences near the contour; use `--margin 0` for thin shapes and `--minimum` for intentional translucency. / 逐材质对照独立预期蒙版与实际覆盖；溢色检查可选择只计数或导出 PNG。
 - **Final frame / 末帧检查：** Compare same-size lossless canvas PNGs **before** encoding or adding any overlays. The output marks changed pixels and reports their bounds. This catches wrong crops, missing details, or replaced stills that differ from the last canvas frame; it can't prove stroke authenticity. / 用同尺寸无损 PNG 比较编码和加字幕前的最后画布与成稿；只能核对两者一致性，不能证明笔顺真实性。
 
