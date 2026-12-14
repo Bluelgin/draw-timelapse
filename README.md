@@ -52,6 +52,10 @@ The goal is to match the framing, expression, light and visible details by defau
 - **Recurring practice / 同作者习惯：** For gaps, look for repeated decisions in the artist’s comparable works. / 缺失的部分才参考同一画师在相近作品中反复出现的做法。
 - **Inference / 合理推演：** Otherwise use visible clues and label the interpretation. There is no fixed schedule for eyes, skin or background. / 其余根据画面线索推演并说明。眼睛、皮肤和背景都没有固定出场时间。
 
+The model looks at the canvas before deciding what to paint next. Revisions appear where they happened, so you can see what changed. Unless you set a duration, 3–5 minutes is a rough guide. Complex pieces can run longer and simple ones can finish sooner.
+
+模型边画边看，再决定下一段怎么画。改笔留在实际发生的位置，能看到画面是怎么变的。未指定时长时，3–5 分钟只是估计，复杂作品可以更长，简单作品也可以更短。
+
 See the [visual and process checks / 画面与过程对照](references/faithful-redraw.md).
 
 ### How to review a redraw · 怎么检查重画
@@ -80,7 +84,7 @@ python scripts/final_frame_check.py terminal-canvas.png final-still.png --out di
 ```
 
 - **Face comparison / 面部对照：** Crops are `left top width height` in oriented input pixels. Add four more values if the second crop is elsewhere. This makes side-by-side color and grayscale comparisons; it doesn't score likeness. / 按左、上、宽、高指定裁剪区域；可追加第二组坐标。生成彩色与灰度对照，不给相似度打分。
-- **Material review / 材质审稿** Compare matching crops at 1×, 2×, 4× and native output scale before encoding. Rework missing structure in the recorded operations and inspect the same region again. / 用参考图坐标指定区域，输出到新目录。编码前逐区查看，对明显偏差修改源笔触并同框复查。工具只排版，不自动评分。
+- **Material review / 材质审稿** Compare matching crops at 1×, 2×, 4× and native output scale before encoding. Record the revisions and inspect the same region again. / 用参考图坐标指定区域，输出到新目录。编码前逐区查看，记录实际改笔并同框复查。工具只排版，不自动评分。
 - **Paint coverage / 上色检查：** Test an independently drawn expected-visible mask against the actual mask, one material at a time. White or alpha marks coverage. Use `--check-spill` for overflow counts, or `--spill-out` for a PNG. The default one-pixel margin tolerates differences near the contour; use `--margin 0` for thin shapes and `--minimum` for intentional translucency. / 逐材质对照独立预期蒙版与实际覆盖；溢色检查可选择只计数或导出 PNG。
 - **Final frame / 末帧检查：** Compare same-size lossless canvas PNGs **before** encoding or adding any overlays. The output marks changed pixels and reports their bounds. This catches wrong crops, missing details, or replaced stills that differ from the last canvas frame; it can't prove stroke authenticity. / 用同尺寸无损 PNG 比较编码和加字幕前的最后画布与成稿；只能核对两者一致性，不能证明笔顺真实性。
 
