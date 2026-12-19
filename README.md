@@ -62,6 +62,7 @@ See the [visual and process checks / 画面与过程对照](references/faithful-
 
 - **Appearance / 画面：** Compare the framing, gaze, contact points, light and edges at full size and in close-up. / 对比全图与局部，检查取景、视线、接触点、光影和边缘。
 - **Playback / 回放：** Inspect changes before, during and after a key decision. Look for actual canvas operations, not pasted references, hidden reveals or staged edits. / 对照关键落笔前、中、后的画面。变化应来自实际操作，不能贴原图、揭幕成图或故意画错再擦。
+- **Scene / 场景：** Revisit an edge after its surroundings change. Use `paint_check.py --region LEFT TOP WIDTH HEIGHT` with the usual snapshots and output to compare the same area across passes. / 环境铺开后，回看主体轮廓和接地投影。用 [同框对照](references/faithful-redraw.md#场景中的穿插与回画) 检查交界两侧。
 - **Color / 上色：** A fill can be instant. Check which stroke, selection or earlier value study gave a shadow its shape. / 整块填色可以很快。看看影子的形状来自哪一笔、哪个选区，还是之前的明暗稿。
 - **Delivery / 交付：** Play the video, open the still, and follow the project's replay instructions. Check that the terminal canvas frame matches the exported still. / 播放视频、查看成稿、照工程说明重放，并核对回放最后的画布和成稿。
 
